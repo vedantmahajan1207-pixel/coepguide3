@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COEP Guide | Ultimate Student Portal</title>
+    <style>
+        /* --- 1. VIBRANT THEME & EDUCATIONAL BG --- */
+        :root {
+            --primary: #003366; 
+            --accent: #ff006e;
+            --text: #1a1a1a;
+            --bg-overlay: rgba(255, 255, 255, 0.96);
+            --card-bg: #ffffff;
+            
+            /* Branch Gradients */
+            --mech: linear-gradient(135deg, #d90429, #ef476f);
+            --comp: linear-gradient(135deg, #0077b6, #48cae4);
+            --entc: linear-gradient(135deg, #7209b7, #b5179e);
+            --civil: linear-gradient(135deg, #fb8500, #ffb703);
+            --elec: linear-gradient(135deg, #2d6a4f, #40916c);
+            --meta: linear-gradient(135deg, #023e8a, #0096c7);
+            --inst: linear-gradient(135deg, #6a4c93, #9d4edd);
+        }
+
+        [data-theme="dark"] {
+            --primary: #4cc9f0;
+            --text: #f0f0f0;
+            --bg-overlay: rgba(18, 18, 18, 0.97);
+            --card-bg: #1e1e1e;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; color: var(--text);
+            /* Educational Background */
+            background: url('https://img.freepik.com/free-vector/education-pattern-background-doodle-style_53876-115365.jpg') fixed;
+            background-size: cover;
+        }
+
+        .wrapper { background: var(--bg-overlay); min-height: 100vh; transition: 0.3s; }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(0, 51, 102, 0.95); backdrop-filter: blur(10px);
+            color: white; padding: 15px 0; position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .header-inner {
+            max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo h1 { margin: 0; font-size: 1.8rem; }
+        .btn-theme { background: #ffb703; color: #000; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        .section-title { 
+            font-size: 2rem; margin: 40px 0 20px; color: var(--primary); 
+            border-bottom: 4px solid var(--accent); display: inline-block;
+        }
+
+        /* --- BRANCH GRID --- */
+        .branch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+        .branch-card {
+            padding: 25px 15px; border-radius: 15px; color: white; font-weight: bold;
+            text-align: center; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15); position: relative; overflow: hidden;
+        }
+        .branch-card:hover { transform: translateY(-8px) scale(1.05); }
+
+        /* --- INFO TABLES --- */
+        .info-section { display: none; margin-top: 30px; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Scrollable Table for many subjects */
+        .table-wrapper { overflow-x: auto; max-height: 500px; overflow-y: auto; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; background: var(--card-bg); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; white-space: nowrap; }
+        th { background: var(--primary); color: white; position: sticky; top: 0; }
+        .badge { background: #ffb703; color: #000; padding: 3px 8px; border-radius: 5px; font-size: 0.85em; margin-right: 5px; }
+        .link-btn { color: var(--accent); text-decoration: none; font-weight: bold; }
+
+        /* --- AI SIMULATOR --- */
+        .simulator-box {
+            background: var(--card-bg); border-radius: 15px; padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 2px solid var(--primary);
+        }
+        .file-upload-zone {
+            border: 2px dashed #ccc; padding: 20px; text-align: center;
+            border-radius: 10px; margin-bottom: 15px; cursor: pointer; transition: 0.3s;
+        }
+        .file-upload-zone:hover { border-color: var(--accent); background: rgba(0,0,0,0.02); }
+        
+        .btn-ai {
+            background: linear-gradient(45deg, #ff006e, #8338ec); color: white;
+            padding: 12px 30px; border: none; border-radius: 30px; width: 100%;
+            font-size: 1.1rem; cursor: pointer; margin-top: 10px;
+        }
+
+        /* --- UTILITIES --- */
+        .util-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 40px; }
+        .util-card {
+            background: var(--card-bg); padding: 25px; border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-top: 5px solid var(--accent);
+        }
+
+        /* --- FOOTER --- */
+        footer { background: #111; color: #fff; text-align: center; padding: 40px; margin-top: 60px; }
+        
+        /* Chatbot */
+        #chat-bubble {
+            position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px;
+            background: linear-gradient(135deg, #ff006e, #8338ec); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 30px; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.3); z-index: 1000;
+        }
+        #chat-window { display: none; position: fixed; bottom: 90px; right: 25px; width: 300px; height: 400px; background: white; border-radius: 15px; z-index: 1000; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<header>
+    <div class="header-inner">
+        <div class="logo"><h1>COEP Guide 🚀</h1></div>
+        <div>
+            <button class="btn-theme" onclick="toggleTheme()">🌗 Mode</button>
+            <a href="mailto:vedantmahajan1207@gmail.com" style="color:white; margin-left:15px; text-decoration:none; font-weight:bold;">Contact Vedant</a>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- 1. BRANCH SELECTION -->
+    <h2 class="section-title">Select Branch (Click for Subjects)</h2>
+    <div class="branch-grid">
+        <div class="branch-card" style="background: #333; grid-column: span 2;" onclick="showInfo('common')">
+            <h2>📚 First Year (Common Group)</h2>
+            <p>Click here to see all subjects (BEE, DLD, Physics, etc.)</p>
+        </div>
+        <div class="branch-card" style="background: var(--mech);" onclick="showInfo('mech')">Mechanical ⚙️</div>
+        <div class="branch-card" style="background: var(--comp);" onclick="showInfo('comp')">Computer 💻</div>
+        <div class="branch-card" style="background: var(--entc);" onclick="showInfo('entc')">EnTC 📡</div>
+        <div class="branch-card" style="background: var(--civil);" onclick="showInfo('civil')">Civil 🏗️</div>
+        <div class="branch-card" style="background: var(--elec);" onclick="showInfo('elec')">Electrical ⚡</div>
+        <div class="branch-card" style="background: var(--inst);" onclick="showInfo('inst')">Instru 🎹</div>
+        <div class="branch-card" style="background: var(--meta);" onclick="showInfo('meta')">Metallurgy 🔬</div>
+    </div>
+
+    <!-- 2. HIDDEN TABLES (ALL SUBJECTS ADDED) -->
+    <div id="info-container">
+        
+        <!-- COMMON SUBJECTS (FULL LIST) -->
+        <div id="common" class="info-section">
+            <h3>First Year (All Common Subjects)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Subject Code</th><th>Subject Name</th><th>Opportunity</th><th>Resources</th></tr>
+                    <tr><td>BEE</td><td>Basics of Electrical Engg</td><td>Power, Circuits</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>CS</td><td>Communication Skills</td><td>Soft Skills, MNCs</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>DLD</td><td>Digital Logic Design</td><td>VLSI, Processors</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>FMS</td><td>Fund. of Msmt & Sensors</td><td>IoT, Automation</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>SME</td><td>Systems in Mech Engg</td><td>Auto, Robotics</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>PHY</td><td>Engineering Physics</td><td>R&D, Quantum</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>CHEM</td><td>Engineering Chemistry</td><td>Materials, Pharma</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>BIO</td><td>Biology for Engineers</td><td>Biotech, MedTech</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>FAI</td><td>Foundations of AI</td><td>AI/ML, Data Sci</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>EEE</td><td>Elements of Elec Engg</td><td>Grid, Machines</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>FMATISM</td><td>Foundations of Math</td><td>Research, Crypto</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>DTIL</td><td>Design Thinking Lab</td><td>Innovation, Startup</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>SPM</td><td>Smart Product Mfg</td><td>Industry 4.0</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>ECE</td><td>Engg Chem & Env</td><td>Green Tech</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>AIMDA</td><td>AI for Multi-Disc Action</td><td>Applied AI</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>APP_ELEC</td><td>Applied Elec & IoT</td><td>Embedded Sys</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>FME</td><td>Foundation in Mech Engg</td><td>Core Mech</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>BCE</td><td>Basic Civil Engg</td><td>Infra, Smart City</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>EEU</td><td>Energy & Environment</td><td>Sustainability</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>BMT</td><td>Basic Material Tech</td><td>Metallurgy</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>NM</td><td>Numerical Methods</td><td>Simulation</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>PPP</td><td>Professional Practices</td><td>Management</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>FCS</td><td>Fund. Cyber Security</td><td>Ethical Hacking</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>EG</td><td>Engineering Graphics</td><td>CAD/CAM</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                    <tr><td>AM</td><td>Applied Mechanics</td><td>Structural Engg</td><td><a href="#" class="link-btn">Download</a></td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Mechanical -->
+        <div id="mech" class="info-section">
+            <h3>Mechanical Engineering</h3>
+            <table>
+                <tr><th>Subject</th><th>Ref Books</th><th>Links</th></tr>
+                <tr><td>Thermodynamics</td><td>P.K. Nag</td><td><a href="#" class="link-btn">Download PDF</a></td></tr>
+                <tr><td>Fluid Mechanics</td><td>R.K. Bansal</td><td><a href="#" class="link-btn">Download PDF</a></td></tr>
+            </table>
+        </div>
+
+        <!-- (Other branches remain same) -->
+        <div id="comp" class="info-section"><h3>Computer</h3><p>Data Structures, Algorithms, etc.</p></div>
+        <div id="entc" class="info-section"><h3>EnTC</h3><p>Signals, Systems, etc.</p></div>
+        <div id="civil" class="info-section"><h3>Civil</h3><p>Surveying, Mechanics, etc.</p></div>
+        <div id="elec" class="info-section"><h3>Electrical</h3><p>Machines, Power Systems, etc.</p></div>
+        <div id="inst" class="info-section"><h3>Instrumentation</h3><p>Sensors, Control Sys, etc.</p></div>
+        <div id="meta" class="info-section"><h3>Metallurgy</h3><p>Material Science, etc.</p></div>
+    </div>
+
+    <!-- 3. LIVE AI SIMULATOR -->
+    <h2 class="section-title">🤖 Live AI Exam Simulator</h2>
+    <div class="simulator-box">
+        <h3 style="color: var(--primary);">Insert File & Get Questions</h3>
+        <p>Upload your syllabus or subject PDF. The AI will detect the subject and generate questions live.</p>
+
+        <div class="file-upload-zone" onclick="document.getElementById('fileInput').click()">
+            <span style="font-size: 2rem;">📂</span><br>
+            <strong>Click to Insert File (PDF/Doc)</strong>
+            <input type="file" id="fileInput" style="display:none" onchange="handleFile()">
+        </div>
+        <p id="fileName" style="text-align:center; color:var(--accent); font-weight:bold;"></p>
+
+        <button class="btn-ai" id="genBtn" onclick="runLiveAI()" disabled>✨ Generate Questions via Live AI</button>
+
+        <div id="ai-loader" style="display:none; text-align:center; margin-top:20px;">
+            ⏳ <strong>Connecting to AI Model...</strong>
+        </div>
+
+        <div id="ai-output" style="display:none; margin-top:20px; background:#e8f5e9; padding:20px; border-radius:10px; border-left:5px solid green;">
+            <h4>✅ AI Prediction Result:</h4>
+            <div id="ai-text" style="white-space: pre-line;"></div>
+        </div>
+    </div>
+
+    <!-- 4. UTILITIES -->
+    <div class="util-grid">
+        <div class="util-card">
+            <h3>📅 Live Timetable</h3>
+            <iframe src="https://coep-timetable-fy-firstsem-1.onrender.com/" style="width:100%; height:250px; border:none; border-radius:10px;"></iframe>
+        </div>
+        <div class="util-card">
+            <h3>🧮 SGPA Calculator</h3>
+            <div style="display:flex; gap:5px; margin-bottom:10px;">
+                <input type="number" id="c1" placeholder="Cred 1" style="flex:1; padding:8px;">
+                <input type="number" id="g1" placeholder="Grd 1" style="flex:1; padding:8px;">
+            </div>
+            <div style="display:flex; gap:5px;">
+                <input type="number" id="c2" placeholder="Cred 2" style="flex:1; padding:8px;">
+                <input type="number" id="g2" placeholder="Grd 2" style="flex:1; padding:8px;">
+            </div>
+            <button onclick="calcSGPA()" style="width:100%; margin-top:10px; padding:10px; background:var(--primary); color:white; border:none; cursor:pointer;">Calculate</button>
+            <p id="sgpa-res" style="text-align:center; font-weight:bold; margin-top:10px;">-</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>COEP Guide Project © 2025 Vedant Mahajan</p>
+    <p>Powered by Live AI & Rushikesh's Timetable</p>
+</footer>
+
+</div>
+
+<!-- CHATBOT -->
+<div id="chat-bubble" onclick="document.getElementById('chat-window').style.display='flex'">🤖</div>
+<div id="chat-window">
+    <div style="background:var(--primary); color:white; padding:10px; display:flex; justify-content:space-between;">
+        <span>Madatnis AI</span><span onclick="document.getElementById('chat-window').style.display='none'" style="cursor:pointer;">✖</span>
+    </div>
+    <div style="padding:10px; background:#f5f5f5; flex:1;">
+        <p style="background:#ddd; padding:8px; border-radius:5px;"><strong>Madatnis:</strong> Hello! I am your AI assistant.</p>
+    </div>
+</div>
+
+<script>
+    function toggleTheme() {
+        const h = document.documentElement;
+        h.setAttribute('data-theme', h.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    }
+
+    function showInfo(id) {
+        document.querySelectorAll('.info-section').forEach(el => el.style.display = 'none');
+        const target = document.getElementById(id);
+        if(target) target.style.display = 'block';
+    }
+
+    let selectedFileSubject = "";
+    function handleFile() {
+        const file = document.getElementById('fileInput').files[0];
+        if(file) {
+            document.getElementById('fileName').innerText = "File Selected: " + file.name;
+            document.getElementById('genBtn').disabled = false;
+            selectedFileSubject = file.name.replace(/\.[^/.]+$/, ""); 
+        }
+    }
+
+    async function runLiveAI() {
+        const loader = document.getElementById('ai-loader');
+        const outBox = document.getElementById('ai-output');
+        const outText = document.getElementById('ai-text');
+        
+        loader.style.display = 'block';
+        outBox.style.display = 'none';
+
+        const API_URL = "https://api-inference.huggingface.co/models/google/flan-t5-large";
+        const prompt = `Generate 5 important exam questions for the engineering subject: ${selectedFileSubject || "General Engineering"}`;
+
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ inputs: prompt })
+            });
+            const data = await response.json();
+            let result = (Array.isArray(data) && data[0].generated_text) ? data[0].generated_text : "AI is busy, try again.";
+            
+            outText.innerHTML = `<strong>Subject Detected: ${selectedFileSubject}</strong><br><br>AI Generated Questions:<br>1. ${result}`;
+            outBox.style.display = 'block';
+        } catch (err) {
+            alert("AI Connection Failed.");
+        } finally {
+            loader.style.display = 'none';
+        }
+    }
+
+    function calcSGPA() {
+        let c1 = parseFloat(document.getElementById('c1').value)||0, g1 = parseFloat(document.getElementById('g1').value)||0;
+        let c2 = parseFloat(document.getElementById('c2').value)||0, g2 = parseFloat(document.getElementById('g2').value)||0;
+        let r = ((c1*g1 + c2*g2)/(c1+c2)).toFixed(2);
+        document.getElementById('sgpa-res').innerText = isNaN(r) ? "Error" : "SGPA: " + r;
+    }
+</script>
+
+</body>
+</html>
